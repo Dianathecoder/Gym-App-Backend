@@ -1,0 +1,8 @@
+ktor:
+  deployment:
+    port: 8080
+  application:
+    modules:
+      - com.appgym.SerializationKt.configureSerialization
+      - com.appgym.StatusPagesKt.configureStatusPages
+      - com.appgym.RoutingKt.configureRouting

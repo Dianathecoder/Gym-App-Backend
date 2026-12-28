@@ -1,0 +1,17 @@
+# Base de datos local para desarrollar. Arranca con: docker compose up -d
+services:
+  postgres:
+    image: postgres:17
+    container_name: appgym-db
+    environment:
+      POSTGRES_DB: appgym
+      POSTGRES_USER: appgym
+      POSTGRES_PASSWORD: appgym_local
+    ports:
+      - "5432:5432"
+    volumes:
+      - appgym-datos:/var/lib/postgresql/data
+      - ./database/appgym_schema.sql:/docker-entrypoint-initdb.d/01_schema.sql
+
+volumes:
+  appgym-datos:
